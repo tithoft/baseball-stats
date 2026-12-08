@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Baseball Stats</title>
+</head>
+<body>
+    <h1>MLB Player Search</h1>
+
+    <form method="get">
+        <input
+            type="text"
+            name="q"
+            placeholder="Enter player name"
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if players %}
+        <h2>Search Results</h2>
+
+        <ul>
+            {% for player in players %}
+                <li>
+                    <a href="{% url 'player_detail' player.id %}">
+                        {{ player.fullName }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

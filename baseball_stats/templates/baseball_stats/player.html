@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Statistics</title>
+</head>
+<body>
+    <h1>Player Statistics</h1>
+
+    <form method="get">
+        <label>Season:</label>
+        <input
+            type="number"
+            name="season"
+            value="{{ season }}"
+        >
+
+        <label>Stat Type:</label>
+        <select name="group">
+            <option value="hitting">Batting</option>
+            <option value="pitching">Pitching</option>
+            <option value="fielding">Fielding</option>
+        </select>
+
+        <button type="submit">Get Stats</button>
+    </form>
+
+    {% if stats %}
+        <h2>{{ group|title }} - {{ season }}</h2>
+
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Statistic</th>
+                <th>Value</th>
+            </tr>
+
+            {% for key, value in stats.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No statistics available for this season.</p>
+    {% endif %}
+
+    <p>
+        <a href="/">Back to Search</a>
+    </p>
+</body>
+</html>
