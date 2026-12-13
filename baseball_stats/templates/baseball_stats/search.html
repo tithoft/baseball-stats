@@ -1,20 +1,44 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Baseball Stats</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
 </head>
 <body>
-    <h1>MLB Player Search</h1>
+    <h1 class="text-4xl">
+                Find Your Favorite
+        <span class="text-blue-500">Players</span>
+    </h1>
 
-    <form method="get">
-        <input
-            type="text"
-            name="q"
-            placeholder="Enter player name"
-            value="{{ query }}"
-        >
-        <button type="submit">Search</button>
+    <form method="get" class="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-3 rounded-2xl border border-slate-700 bg-slate-900 p-3 shadow-2xl sm:flex-row">
+
+        <div class="flex flex-1 items-center gap-3 rounded-xl bg-slate-800 px-4 transition focus-within:ring-2 focus-within:ring-blue-500">
+
+            <svg class="h-5 w-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" stroke-width="2"/>
+                <path stroke-width="2" stroke-linecap="round" d="m16 16 4 4"/>
+            </svg>
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search MLB players..."
+                value="{{ query }}"
+                class="w-full bg-transparent py-4 text-white placeholder:text-slate-500 outline-none"
+            >
+        </div>
+
+        <button
+            type="submit"
+            class="rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition duration-200 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20 active:scale-95">
+
+            Search Players
+
+        </button>
+
     </form>
 
     {% if error %}
