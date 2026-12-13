@@ -1,52 +1,233 @@
+{% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Player Statistics</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Player Statistics | BaseballStats</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
 </head>
-<body>
-    <h1>Player Statistics</h1>
 
-    <form method="get">
-        <label>Season:</label>
-        <input
-            type="number"
-            name="season"
-            value="{{ season }}"
-        >
+<body class="min-h-screen bg-slate-950 text-white">
 
-        <label>Stat Type:</label>
-        <select name="group">
-            <option value="hitting">Batting</option>
-            <option value="pitching">Pitching</option>
-            <option value="fielding">Fielding</option>
-        </select>
+    <!-- Navigation -->
+    <nav class="border-b border-slate-800 bg-slate-900">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
 
-        <button type="submit">Get Stats</button>
-    </form>
+            <a href="/" class="text-2xl font-extrabold tracking-tight text-white">
+                ⚾ Baseball<span class="text-blue-500">Stats</span>
+            </a>
 
-    {% if stats %}
-        <h2>{{ group|title }} - {{ season }}</h2>
+            <a href="/"
+               class="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-blue-500 hover:text-blue-400">
+                ← Back to Search
+            </a>
 
-        <table border="1" cellpadding="8">
-            <tr>
-                <th>Statistic</th>
-                <th>Value</th>
-            </tr>
+        </div>
+    </nav>
 
-            {% for key, value in stats.items %}
-                <tr>
-                    <td>{{ key }}</td>
-                    <td>{{ value }}</td>
-                </tr>
-            {% endfor %}
-        </table>
-    {% else %}
-        <p>No statistics available for this season.</p>
-    {% endif %}
 
-    <p>
-        <a href="/">Back to Search</a>
-    </p>
+    <!-- Main Content -->
+    <main class="mx-auto max-w-6xl px-6 py-12">
+
+        <!-- Page Heading -->
+        <div class="mb-10">
+
+            <p class="mb-3 text-sm font-bold uppercase tracking-widest text-blue-400">
+                MLB Analytics
+            </p>
+
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                Player Statistics
+            </h1>
+
+            <p class="mt-4 text-slate-400">
+                Explore player performance and season statistics.
+            </p>
+
+        </div>
+
+
+        <!-- Filter Card -->
+        <section class="mb-10 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-white">
+                    Statistics Filters
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-400">
+                    Select a season and statistical category.
+                </p>
+            </div>
+
+            <form method="get" class="grid gap-5 sm:grid-cols-3 sm:items-end">
+
+                <!-- Season -->
+                <div>
+                    <label for="season"
+                           class="mb-2 block text-sm font-semibold text-slate-300">
+                        Season
+                    </label>
+
+                    <input
+                        id="season"
+                        type="number"
+                        name="season"
+                        value="{{ season }}"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    >
+                </div>
+
+
+                <!-- Stat Type -->
+                <div>
+                    <label for="group"
+                           class="mb-2 block text-sm font-semibold text-slate-300">
+                        Stat Type
+                    </label>
+
+                    <select
+                        id="group"
+                        name="group"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    >
+                        <option value="hitting" {% if group == "hitting" %}selected{% endif %}>
+                            Batting
+                        </option>
+
+                        <option value="pitching" {% if group == "pitching" %}selected{% endif %}>
+                            Pitching
+                        </option>
+
+                        <option value="fielding" {% if group == "fielding" %}selected{% endif %}>
+                            Fielding
+                        </option>
+                    </select>
+                </div>
+
+
+                <!-- Submit -->
+                <div>
+                    <button
+                        type="submit"
+                        class="w-full rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition duration-200 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20 active:scale-95"
+                    >
+                        Get Statistics →
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Statistics Results -->
+        {% if stats %}
+
+        <section>
+
+            <!-- Results Heading -->
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-blue-400">
+                        Season Overview
+                    </p>
+
+                    <h2 class="mt-2 text-2xl font-bold text-white">
+                        {{ group|title }} Statistics
+                    </h2>
+                </div>
+
+                <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-400">
+                    Season {{ season }}
+                </span>
+
+            </div>
+
+
+            <!-- Statistics Grid -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                {% for key, value in stats.items %}
+
+                <div class="group rounded-2xl border border-slate-800 bg-slate-900 p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-950/20">
+
+                    <div class="mb-4 flex items-center justify-between">
+
+                        <span class="text-sm font-semibold uppercase tracking-wide text-slate-400">
+                            {{ key }}
+                        </span>
+
+                        <span class="text-blue-500 transition group-hover:scale-125">
+                            ●
+                        </span>
+
+                    </div>
+
+                    <p class="break-words text-3xl font-extrabold tracking-tight text-white">
+                        {{ value|default:"—" }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        {% else %}
+
+        <!-- Empty State -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900 px-6 py-16 text-center">
+
+            <div class="mb-6 text-6xl">
+                ⚾
+            </div>
+
+            <h2 class="text-2xl font-bold text-white">
+                No Statistics Available
+            </h2>
+
+            <p class="mx-auto mt-3 max-w-md text-slate-400">
+                We couldn't find statistics for this season and category.
+                Try selecting another season or statistical type.
+            </p>
+
+            <a href="/"
+               class="mt-8 inline-block rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500">
+                Search Another Player
+            </a>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-slate-800 bg-slate-900">
+
+        <div class="mx-auto max-w-6xl px-6 py-8 text-center">
+
+            <p class="font-bold text-white">
+                ⚾ Baseball<span class="text-blue-500">Stats</span>
+            </p>
+
+            <p class="mt-2 text-sm text-slate-500">
+                Baseball analytics powered by MLB Stats API.
+            </p>
+
+        </div>
+
+    </footer>
+
 </body>
 </html>
